@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zakhar Liskovyi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6f1;color:#181818;font-family:"ABC Diatype",Diatype,"Helvetica Neue",Arial,sans-serif}header{height:76px;border-bottom:1px solid #dbd4cf;display:grid;place-items:center}nav{display:flex;padding:4px;border-radius:24px;background:#eae4de}a{padding:9px 20px;border-radius:20px;text-decoration:none;color:inherit;font-size:1rem}a[aria-current]{background:#181818;color:#fff}a:focus-visible{outline:3px solid #e54008;outline-offset:2px}main{width:min(1100px,88%);margin:auto}#home{min-height:calc(85svh - 76px);display:grid;align-content:center}h1{margin:0;font-weight:400;font-size:clamp(5rem,16vw,13rem);letter-spacing:-.03em;line-height:.95}#home h1::after{content:"";display:inline-block;width:.115em;height:.115em;background:#ff3c00;border-radius:24%;margin-left:.05em}p{font-size:clamp(1.16rem,2.5vw,1.65rem);line-height:1.3;color:#514c49;max-width:32ch;margin:1.2em 0 0}#projects{padding:clamp(3rem,9vw,7rem) 0}#projects h1{font-size:clamp(3.5rem,8vw,7rem)}ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:0;gap:24px;list-style:none;margin:3rem 0}li{font-size:1.12rem}.plate{aspect-ratio:1.65;border:1px solid #dbd4cf;border-radius:16px;background:radial-gradient(#cbc1b7 1px,transparent 1px) center/10px 10px,#f2ece6;display:grid;place-items:center;margin-bottom:14px}.plate::after{content:"+";font:300 2rem Arial;color:#736963;background:#f2ece6;border:1px dashed #aa9f95;border-radius:8px;padding:4px 12px}[hidden],#home[hidden]{display:none}
+#home{padding:4rem 0}#home h1{font-size:clamp(3.6rem,9vw,8rem)}#home p{max-width:49ch;line-height:1.45}.contact{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2rem}.contact a{padding:0;border-radius:0;text-decoration:underline;text-decoration-color:#ff3c00;text-underline-offset:.35em}</style></head><body><header><nav aria-label="Main"><a href="#home" aria-current="page">Home</a><a href="#projects">Projects</a></nav></header><main><section id="home"><div><h1>Zakhar Liskovyi</h1><p>I’m a student at TJHSST, class of 2028. I love designing, building, and testing new hardware to find simple, elegant solutions to engineering problems.</p><div class="contact"><a href="https://github.com/zakuakyt">GitHub</a><a href="https://www.youtube.com/@zakUak">YouTube</a><a href="https://www.instagram.com/zakhar_liskovyi/">Instagram</a><a href="mailto:zakuakyt@gmail.com">Email</a></div></div></section>
+<section id="projects" hidden><h1>Projects</h1><ul>
+<li><div class="plate" aria-hidden="true"></div>Project coming soon</li>
+<li><div class="plate" aria-hidden="true"></div>Project coming soon</li>
+</ul></section></main><script>
+function showPage() {
+  const page = location.hash === '#projects' ? location.hash.slice(1) : 'home';
+  for (const section of document.querySelectorAll('main section')) section.hidden = section.id !== page;
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === '#' + page) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title = page === 'home' ? 'Zakhar Liskovyi' : page[0].toUpperCase() + page.slice(1) + ' | Zakhar Liskovyi';
+}
+window.addEventListener('hashchange', showPage);
+showPage();
+</script></body></html>
